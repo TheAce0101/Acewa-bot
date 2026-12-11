@@ -1,0 +1,6 @@
+{
+  "name": "AceMD Studio",
+  "description": "Build, configure, inspect, and export the complete A€E-MD Diamond Tech Core Node.js Baileys WhatsApp bot as a ZIP archive.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
