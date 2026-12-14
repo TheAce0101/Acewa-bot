@@ -4,9 +4,9 @@ const settings = require('../settings');
 const store = require('../lib/store');
 const { normalizeJid } = require('../lib/permissions');
 
-function loadMenuImageBuffer() {
-  const relPath = settings.menuImage || './assets/menu_image.jpg';
-  const fullPath = path.resolve(__dirname, '..', relPath);
+function loadAssetImageBuffer(relPath) {
+  const target = relPath || settings.menuImage || './assets/pp.png';
+  const fullPath = path.resolve(__dirname, '..', target);
   try {
     if (fs.existsSync(fullPath)) {
       return fs.readFileSync(fullPath);
@@ -56,33 +56,49 @@ const botCommands = [
     name: 'owner',
     category: 'BOT',
     description: 'Display owner contact details and bot info',
-    async execute({ reply }) {
-      const text = [
-        `◆━━━━━━━━━━◆💎◆━━━━━━━━━━◆`,
-        `👑 *${settings.styledBotName} OWNER* 👑`,
-        `◆━━━━━━━━━━◆💎◆━━━━━━━━━━◆`,
-        `• *Owner:* ${settings.ownerName} (${settings.ownerAlias})`,
-        `• *Number:* ${settings.ownerLocalNumber} (+${settings.ownerNumber})`,
-        `• *Bot Core:* ${settings.botName} — ${settings.tagline}`,
-        `• *Mode:* ${store.isPrivateMode() ? '🔒 Private' : '🌐 Public'}`,
-        `• *Timezone:* ${settings.timezone}`,
+    async execute({ sock, mek }) {
+      const ownerCard = [
+        `━━━━━━━━━━◆💎◆━━━━━━━━━━◆`,
+        `💎 ${settings.styledBotName} 💎`,
+        `⚡ 《${settings.tagline}》⚡`,
+        `━━━━━━━━━━◆💎◆━━━━━━━━━━◆`,
+        ``,
+        `╔═══════════════╗`,
+        `  👑 *OWNER*👑 >[ ${settings.ownerName} ]`,
+        `Owener number>[${settings.ownerLocalNumber}]`,
+        `╠───────────────╣`,
+        `║ ➣ *Alias*   : ${settings.ownerAlias}`,
+        `║ ➣ *Intl*    : +${settings.ownerNumber}`,
+        `║ ➣ *Bot No*  : ${settings.botLocalNumber}`,
+        `║ ➣ *Mode*    : ${store.isPrivateMode() ? '𝐏𝐫𝐢𝐯𝐚𝐭𝐞' : '𝐏𝐮𝐛𝐥𝐢𝐜'}`,
+        `║ ➣ *Timezone*: ${settings.timezone}`,
+        `╚═══════════════╝`,
       ].join('\n');
-      return reply(text);
+
+      const imgBuffer = loadAssetImageBuffer(settings.ownerImage);
+      if (imgBuffer) {
+        return sock.sendMessage(
+          mek.key.remoteJid,
+          { image: imgBuffer, caption: ownerCard },
+          { quoted: mek }
+        );
+      }
+      return sock.sendMessage(mek.key.remoteJid, { text: ownerCard }, { quoted: mek });
     },
   },
 
   {
     name: 'alive',
     category: 'BOT',
-    description: 'Show bot online status, runtime, and response speed with menu image',
+    description: 'Show bot online status, runtime, and response speed with ./assets/pp.png card',
     async execute({ sock, mek, pushname, startTime, commandList }) {
       const uptime = formatUptime(process.uptime());
       const speed = Math.max(1, Date.now() - startTime);
       const modeLabel = store.isPrivateMode() ? '𝐏𝐫𝐢𝐯𝐚𝐭𝐞' : '𝐏𝐮𝐛𝐥𝐢𝐜';
-      const aliveText = `◆━━━━━━━━━━◆💎◆━━━━━━━━━━◆
+      const aliveText = `━━━━━━━━━━◆💎◆━━━━━━━━━━◆
 💎 ${settings.styledBotName} 💎
 ⚡ 《${settings.tagline}》⚡
-◆━━━━━━━━━━◆💎◆━━━━━━━━━━◆
+━━━━━━━━━━◆💎◆━━━━━━━━━━◆
 
 »»» 𝐒𝐭𝐚𝐭𝐮𝐬   : 𝐎𝐧𝐥𝐢𝐧𝐞 & 𝐀𝐜𝐭𝐢𝐯𝐞 ✅
 »»» 𝐎𝐰𝐧𝐞𝐫    : ${settings.ownerAlias}
@@ -97,10 +113,10 @@ const botCommands = [
   👑 *OWNER*👑 >[ ${settings.ownerName} ]
 Owener number>[${settings.ownerLocalNumber}]
 ╠───────────────╣
-║ Type *.menu* to view all commands
+║ ➣ Type *.menu* to open command list
 ╚═══════════════╝`;
 
-      const imgBuffer = loadMenuImageBuffer();
+      const imgBuffer = loadAssetImageBuffer(settings.aliveImage);
       if (imgBuffer) {
         return sock.sendMessage(
           mek.key.remoteJid,
@@ -115,7 +131,7 @@ Owener number>[${settings.ownerLocalNumber}]
   {
     name: 'menu',
     category: 'BOT',
-    description: 'Display the styled A€E-MD Diamond Tech Core command menu with menu image',
+    description: 'Display the exact styled A€E-MD Diamond Tech Core command menu',
     async execute({ sock, mek, pushname, startTime, commandList }) {
       const speed = Math.max(1, Date.now() - startTime);
       const uptime = formatUptime(process.uptime());
@@ -125,13 +141,13 @@ Owener number>[${settings.ownerLocalNumber}]
       const byCat = (cat) =>
         commandList
           .filter((c) => c.category === cat)
-          .map((c) => `║ ➣ *.${c.name}* — ${c.description}`)
+          .map((c) => `║ ➣ *.${c.name}*`)
           .join('\n');
 
-      const menuText = `◆━━━━━━━━━━◆💎◆━━━━━━━━━━◆
+      const menuText = `━━━━━━━━━━◆💎◆━━━━━━━━━━◆
 💎 ${settings.styledBotName} 💎
 ⚡ 《${settings.tagline}》⚡
-◆━━━━━━━━━━◆💎◆━━━━━━━━━━◆
+━━━━━━━━━━◆💎◆━━━━━━━━━━◆
 
 »»» 𝐎𝐰𝐧𝐞𝐫    : ${settings.ownerAlias}
 »»» 𝐏𝐫𝐞𝐟𝐢𝐱   : ${settings.prefix}
@@ -149,7 +165,7 @@ ${byCat('OWNER')}
 ╚═══════════════╝
 
 ╔═══════════════╗
-  💻 *BOT & GAMES*
+  💻 *BOT*
 ╠───────────────╣
 ${byCat('BOT')}
 ╚═══════════════╝
@@ -167,12 +183,12 @@ ${byCat('AI')}
 ╚═══════════════╝
 
 ╔═══════════════╗
-  📥 *DOWNLOADER & GIVE*
+  📥 *DOWNLOADER*
 ╠───────────────╣
 ${byCat('DOWNLOADER')}
 ╚═══════════════╝`;
 
-      const imgBuffer = loadMenuImageBuffer();
+      const imgBuffer = loadAssetImageBuffer(settings.menuImage);
       if (imgBuffer) {
         return sock.sendMessage(
           mek.key.remoteJid,

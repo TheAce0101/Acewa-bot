@@ -241,10 +241,10 @@ private fun SimulatorsTab(
   val modeText = if (config.privateMode) "𝐏𝐫𝐢𝐯𝐚𝐭𝐞" else "𝐏𝐮𝐛𝐥𝐢𝐜"
 
   val menuPreview = buildString {
-    appendLine("◆━━━━━━━━━━◆💎◆━━━━━━━━━━◆")
+    appendLine("━━━━━━━━━━◆💎◆━━━━━━━━━━◆")
     appendLine("💎 ${config.styledBotName} 💎")
     appendLine("⚡ 《${config.tagline}》⚡")
-    appendLine("◆━━━━━━━━━━◆💎◆━━━━━━━━━━◆")
+    appendLine("━━━━━━━━━━◆💎◆━━━━━━━━━━◆")
     appendLine()
     appendLine("»»» 𝐎𝐰𝐧𝐞𝐫    : ${config.ownerAlias}")
     appendLine("»»» 𝐏𝐫𝐞𝐟𝐢𝐱   : ${config.prefix}")
@@ -258,6 +258,11 @@ private fun SimulatorsTab(
     appendLine("  👑 *OWNER*👑 >[ ${config.ownerName} ]")
     appendLine("Owener number>[${config.ownerLocalNumber}]")
     appendLine("╠───────────────╣")
+    appendLine("║ ➣ *.alwaysonline* ... *.lastseen*")
+    appendLine("╚═══════════════╝")
+    appendLine("╔═══════════════╗")
+    appendLine("  💻 *BOT* • 👥 *GROUP* • 🤖 *AI* • 📥 *DOWNLOADER*")
+    appendLine("╚═══════════════╝")
   }
 
   LazyColumn(
@@ -422,8 +427,8 @@ private fun SimulatorsTab(
             }
           }
           Image(
-            painter = painterResource(id = R.drawable.img_menu_crest),
-            contentDescription = "Menu & Alive Crest Image",
+            painter = painterResource(id = R.drawable.img_pp_crest),
+            contentDescription = "Menu, Alive & Owner Crest Image (pp.png)",
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxWidth().height(180.dp).clip(RoundedCornerShape(12.dp)),
           )
@@ -446,7 +451,7 @@ private fun SimulatorsTab(
       }
     }
 
-    // Downloads Background (Henz) Preview
+    // Downloads Background (./assets/pp.png) Preview
     item {
       Card(
         shape = MaterialTheme.shapes.large,
@@ -455,8 +460,8 @@ private fun SimulatorsTab(
       ) {
         Box(modifier = Modifier.fillMaxWidth().height(180.dp)) {
           Image(
-            painter = painterResource(id = R.drawable.img_henz_bg),
-            contentDescription = "Henz Downloads Background",
+            painter = painterResource(id = R.drawable.img_pp_crest),
+            contentDescription = "Downloads Background (./assets/pp.png)",
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize(),
           )
@@ -472,12 +477,12 @@ private fun SimulatorsTab(
             verticalArrangement = Arrangement.Bottom,
           ) {
             Text(
-              text = "📥 Downloads Background (henz.jpg)",
+              text = "📥 Downloads Background (./assets/pp.png)",
               style = MaterialTheme.typography.titleMedium,
               color = MaterialTheme.colorScheme.secondary,
             )
             Text(
-              text = "Attached to .song, .video, .wallpaper & .angel responses",
+              text = "Attached to .menu, .alive, .owner, .song, .video, .wallpaper & .angel",
               style = MaterialTheme.typography.bodyMedium,
               color = MaterialTheme.colorScheme.onSurface,
             )

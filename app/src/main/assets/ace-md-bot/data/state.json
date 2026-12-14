@@ -1,0 +1,23 @@
+{
+  "privateMode": false,
+  "toggles": {
+    "alwaysOnline": true,
+    "alwaysOffline": false,
+    "autoCrown": true,
+    "autoStatus": false,
+    "autoTyping": false,
+    "autoRecording": false,
+    "autoBlue": false,
+    "autoReact": false,
+    "autoChannelReact": false,
+    "antiCall": false,
+    "antiDelete": true,
+    "antiChannelFwd": false,
+    "antiDeleteStatus": false,
+    "antiBlock": false,
+    "lastSeen": true
+  },
+  "authorizedJids": [],
+  "groups": {},
+  "blockedLog": []
+}

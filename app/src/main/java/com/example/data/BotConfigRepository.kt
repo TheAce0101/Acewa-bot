@@ -217,9 +217,10 @@ $ownerJidsJs
   authorizedJids: [$authJidsJs],
 
   // --- Brand Media Assets ---
-  menuImage: './assets/menu_image.jpg',         // Used by .menu and .alive
-  aliveImage: './assets/menu_image.jpg',        // Used by .alive
-  downloadsBgImage: './assets/henz.jpg',        // Used as downloads background/thumbnail
+  menuImage: './assets/pp.png',               // Used by .menu
+  aliveImage: './assets/pp.png',              // Used by .alive
+  ownerImage: './assets/pp.png',              // Used by .owner card
+  downloadsBgImage: './assets/pp.png',        // Used as downloads background/thumbnail
   profileImage: './assets/pp.png',
 
   // --- Access Control Mode ---
@@ -275,27 +276,27 @@ module.exports = settings;
   )
 
   private val assetManifest = listOf(
-    AssetSpec("index.js", "index.js", "Main entry point, Baileys socket, reconnects & event middleware"),
+    AssetSpec("index.js", "index.js", "Main entry point, Baileys socket (./auth_info), reconnects & middleware"),
     AssetSpec("handler.js", "handler.js", "Command router, pre-reply reactions & access middleware"),
     AssetSpec("settings.js", "settings.js", "Centralized configuration generated from your Studio settings"),
     AssetSpec("package.json", "package.json", "Node.js dependencies (@whiskeysockets/baileys) and npm start script"),
     AssetSpec(".env.example", "env.example", "Optional environment template (TZ, PAIRING_NUMBER, AI_API_KEY)"),
-    AssetSpec("README.md", "README.md", "Setup guide, directory layout & command reference"),
+    AssetSpec(".gitignore", "gitignore.template", "Ignores node_modules/, auth_info/, and .env"),
+    AssetSpec("README.md", "README.md", "Termux setup, directory layout & .zip packaging guide"),
+    AssetSpec("data/state.json", "data/state.json", "Persisted bot toggles, group rules & authorized JIDs"),
+    AssetSpec("data/fortune.json", "data/fortune.json", "Wheel of Fortune player scores & Diamonds balances"),
     AssetSpec("lib/permissions.js", "lib/permissions.js", "Private mode guard, owner JID matching & ban/unban checks"),
-    AssetSpec("lib/store.js", "lib/store.js", "Lightweight JSON persistence (state, bans, warnings & data/fortune.json)"),
+    AssetSpec("lib/store.js", "lib/store.js", "Lightweight JSON persistence (data/state.json, warnings, bans, fortune)"),
     AssetSpec("lib/media.js", "lib/media.js", "View-Once unwrapping, status media download & uncropped photo helper"),
     AssetSpec("commands/owner.js", "commands/owner.js", "23 Owner automation, stealth, View-Once, ban & pairing commands"),
     AssetSpec("commands/bot.js", "commands/bot.js", ".owner, .alive, .menu, 5-stage .love & .fortune (.spin) Wheel of Fortune"),
     AssetSpec("commands/group.js", "commands/group.js", "Group moderation (.goodbye, .antilink, .warn, .deletebot, .fullgroupphoto)"),
     AssetSpec("commands/ai.js", "commands/ai.js", ".ai command with 🤖 pre-reaction & graceful fallback"),
-    AssetSpec("commands/downloader.js", "commands/downloader.js", ".song (🎼), .video (🎬), .wallpaper (🤡), .angel (💎) & .give"),
+    AssetSpec("commands/downloader.js", "commands/downloader.js", ".song (🎼), .wallpaper (🤡), .angel (💎), .video (🎬) & .give"),
   )
 
   private val binaryAssetManifest = listOf(
-    "assets/menu_image.jpg" to "Menu & .alive crest image",
-    "assets/henz.jpg" to "Downloads background & thumbnail artwork",
-    "assets/june_repo.jpg" to "Secondary crest artwork",
-    "assets/pp.png" to "Bot profile picture asset",
+    "assets/pp.png" to "Primary bot image for .menu, .alive, .owner & download backgrounds",
   )
 
   suspend fun loadBotFiles(config: BotConfig): List<BotFileEntry> = withContext(Dispatchers.IO) {

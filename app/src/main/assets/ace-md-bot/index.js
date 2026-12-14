@@ -20,7 +20,7 @@ const { extractMessageText, handleCommandMessage } = require('./handler');
 const logger = pino({ level: process.env.LOG_LEVEL || 'warn' });
 
 async function startBot() {
-  const sessionDir = process.env.SESSION_DIR || './session';
+  const sessionDir = process.env.SESSION_DIR || './auth_info';
   const { state, saveCreds } = await useMultiFileAuthState(sessionDir);
   const { version } = await fetchLatestBaileysVersion();
 
@@ -93,7 +93,7 @@ async function startBot() {
       if (shouldReconnect) {
         setTimeout(() => startBot(), 2500);
       } else {
-        console.log('⚠️ Logged out. Delete ./session and restart to link again.');
+        console.log('⚠️ Logged out. Delete ./auth_info and restart to link again.');
       }
     }
   });

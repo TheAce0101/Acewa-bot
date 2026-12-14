@@ -260,17 +260,15 @@ private fun CodeViewerCard(
             horizontalAlignment = Alignment.CenterHorizontally,
           ) {
             val previewRes = when (file.relativePath) {
-              "assets/henz.jpg" -> R.drawable.img_henz_bg
-              else -> R.drawable.img_menu_crest
+              "assets/pp.png" -> R.drawable.img_pp_crest
+              else -> R.drawable.img_pp_crest
             }
-            if (file.relativePath == "assets/henz.jpg" || file.relativePath == "assets/menu_image.jpg") {
-              Image(
-                painter = painterResource(id = previewRes),
-                contentDescription = file.description,
-                contentScale = ContentScale.Fit,
-                modifier = Modifier.weight(1f).fillMaxWidth().clip(RoundedCornerShape(14.dp)),
-              )
-            }
+            Image(
+              painter = painterResource(id = previewRes),
+              contentDescription = file.description,
+              contentScale = ContentScale.Fit,
+              modifier = Modifier.weight(1f).fillMaxWidth().clip(RoundedCornerShape(14.dp)),
+            )
             Text(
               text = file.content,
               fontFamily = JetBrainsMonoFontFamily,

@@ -34,9 +34,10 @@ const settings = {
   authorizedJids: [],
 
   // --- Brand Media Assets ---
-  menuImage: './assets/menu_image.jpg',         // Used by .menu and .alive
-  aliveImage: './assets/menu_image.jpg',        // Used by .alive
-  downloadsBgImage: './assets/henz.jpg',        // Used as downloads background/thumbnail
+  menuImage: './assets/pp.png',               // Used by .menu
+  aliveImage: './assets/pp.png',              // Used by .alive
+  ownerImage: './assets/pp.png',              // Used by .owner card
+  downloadsBgImage: './assets/pp.png',        // Used as downloads background/thumbnail
   profileImage: './assets/pp.png',
 
   // --- Access Control Mode ---

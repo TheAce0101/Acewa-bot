@@ -91,8 +91,8 @@ fun BuildExportScreen(
         ) {
           Box(modifier = Modifier.fillMaxWidth().height(210.dp)) {
             Image(
-              painter = painterResource(id = R.drawable.img_menu_crest),
-              contentDescription = "A€E-MD Menu & Alive Crest",
+              painter = painterResource(id = R.drawable.img_pp_crest),
+              contentDescription = "A€E-MD Diamond Tech Core Crest (pp.png)",
               modifier = Modifier.fillMaxSize(),
               contentScale = ContentScale.Crop,
             )
@@ -156,8 +156,8 @@ fun BuildExportScreen(
                 verticalAlignment = Alignment.Bottom,
               ) {
                 Image(
-                  painter = painterResource(id = R.drawable.img_henz_bg),
-                  contentDescription = "Downloads Background Artwork",
+                  painter = painterResource(id = R.drawable.img_pp_crest),
+                  contentDescription = "Bot pp.png Asset",
                   contentScale = ContentScale.Crop,
                   modifier = Modifier.size(64.dp).clip(RoundedCornerShape(12.dp)),
                 )
@@ -423,7 +423,7 @@ fun BuildExportScreen(
               modifier = Modifier.fillMaxWidth(),
             ) {
               Text(
-                text = "ACE-MD/\n├── index.js, handler.js, settings.js\n├── package.json, .env.example, README.md\n├── assets/ (menu_image.jpg, henz.jpg, pp.png)\n├── lib/ (permissions.js, store.js, media.js)\n└── commands/ (owner, bot, group, ai, downloader)",
+                text = "ACE-MD/\n├── index.js, handler.js, settings.js\n├── package.json, .env.example, .gitignore, README.md\n├── assets/pp.png (menu, alive, owner & downloads)\n├── data/ (state.json, fortune.json)\n├── lib/ (permissions.js, store.js, media.js)\n└── commands/ (owner, bot, group, ai, downloader)",
                 fontFamily = JetBrainsMonoFontFamily,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.primary,

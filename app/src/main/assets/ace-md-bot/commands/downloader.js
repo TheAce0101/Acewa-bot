@@ -8,7 +8,7 @@ const { resolveTargetJid, normalizeJid } = require('../lib/permissions');
 const { fetchJson, fetchBuffer } = require('../lib/media');
 
 function loadDownloadsBgBuffer() {
-  const relPath = settings.downloadsBgImage || './assets/henz.jpg';
+  const relPath = settings.downloadsBgImage || './assets/pp.png';
   const fullPath = path.resolve(__dirname, '..', relPath);
   try {
     if (fs.existsSync(fullPath)) {
